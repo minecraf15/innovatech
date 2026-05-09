@@ -1,0 +1,7 @@
+{
+  "name": "innovatech",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,70 @@
+.login-content {
+    --background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper {
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    margin: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.title {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.login-btn {
+    margin-top: 20px;
+    height: 45px;
+    --border-radius: 25px;
+    --background: linear-gradient(90deg, #2b7cff, #1b5bd6);
+    font-weight: bold;
+}
+
+.btn-danger {
+    --background: #ff3b30;
+}
+
+.status-box {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.status-box h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 5px 0 0 0;
+}
+
+/* Accordion for logs */
+ion-accordion-group {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+ion-accordion {
+    --background: transparent;
+}
+
+.log-item {
+    font-size: 12px;
+    --padding-start: 15px;
+    --inner-padding-end: 15px;
+}

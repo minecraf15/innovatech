@@ -1,0 +1,375 @@
+<ion-content [fullscreen]="true">
+  <div class="main-container">
+
+    <!-- Abstract Background -->
+    <div class="background-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+
+    <!-- Safety Alert -->
+    <div class="safety-alert" *ngIf="showAlert">
+      <div class="alert-content">
+        <div class="alert-icon">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+        </div>
+        <div class="alert-text">
+          <p class="alert-title">ALERTA DE SEGURIDAD</p>
+          <p class="alert-message">
+            ¡Temperatura crítica! La resistencia se ha apagado automáticamente.
+          </p>
+        </div>
+        <button class="close-btn" (click)="closeAlert()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="user-info">
+          <div class="avatar-container" (click)="openProfile()" style="cursor: pointer;">
+            <img [src]="avatarUrl" alt="Profile" style="background:#fff;" />
+            <div class="status-dot"></div>
+          </div>
+          <div class="greeting">
+            <p class="subtitle">Bienvenido de nuevo,</p>
+            <h2 class="title" style="display:flex; align-items:center; gap:8px;">
+              Hola, {{ userName ? userName : 'Invitado' }}
+            </h2>
+          </div>
+        </div>
+
+        <button class="settings-btn" (click)="isManualOpen = true" style="cursor: pointer;">
+          <ion-icon name="book"></ion-icon>
+        </button>
+      </header>
+
+      <!-- Device Status Banner -->
+      <div class="status-banner">
+        <div class="device-info">
+
+          <!-- Ícono cambia según estado -->
+          <div class="device-icon" [class.active]="isOn">
+            <ion-icon [name]="isOn ? 'flame' : 'water-outline'">
+            </ion-icon>
+          </div>
+
+          <div class="device-text">
+            <p class="device-name">Resistencia Eléctrica</p>
+            <p class="device-status-text" [class.connected]="isConnected" [class.disconnected]="!isConnected">
+              {{ isConnected ? 'Conectado vía Bluetooth' : 'Desconectado' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Indicador dinámico -->
+        <div class="status-indicator">
+          <div class="indicator-dot" [class.active]="isOn"></div>
+          <span class="indicator-text">
+            {{ isOn ? 'ACTIVO' : 'INACTIVO' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Control Toggle -->
+      <section class="control-section">
+        <div class="toggle-container">
+
+          <!-- Glow dinámico -->
+          <div class="glow-effect" [class.active]="isOn"></div>
+
+          <div class="outer-ring">
+            <div class="middle-ring">
+
+              <!-- BOTÓN CENTRAL -->
+              <button class="power-btn" [class.active]="isOn" (click)="togglePower()">
+
+                <div class="btn-content">
+                  <!-- Ícono cambia -->
+                  <ion-icon [name]="isOn ? 'flame' : 'power-outline'">
+                  </ion-icon>
+
+                  <span class="btn-label">
+                    {{ isOn ? 'ENCENDIDO' : 'APAGADO' }}
+                  </span>
+                </div>
+
+              </button>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+
+        <!-- Current Temp -->
+        <div class="stat-card">
+          <div class="stat-icon-bg">
+            <ion-icon name="thermometer-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <p class="stat-label">TEMP. ACTUAL</p>
+            <div class="stat-value">
+              <span class="value">{{ currentTemp }}</span>
+              <span class="unit">°C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target Temp -->
+        <div class="stat-card">
+          <div class="stat-icon-bg">
+            <ion-icon name="water-outline"></ion-icon>
+          </div>
+          <div class="stat-content" style="width: 100%;">
+            <p class="stat-label">OBJETIVO</p>
+            <div class="stat-value"
+              style="display:flex; align-items:center; justify-content:center; gap: 15px; width:100%; margin-top:5px;">
+              <button (click)="adjustTargetTemp(-1)" class="temp-btn"
+                style="background:none; border:none; padding:0; display:flex;">
+                <ion-icon name="remove-circle-outline"
+                  style="font-size: 28px; color: #ff3b30; cursor:pointer;"></ion-icon>
+              </button>
+              <div style="display:flex; align-items:baseline;">
+                <span class="value">{{ targetTemp }}</span>
+                <span class="unit">°C</span>
+              </div>
+              <button (click)="adjustTargetTemp(1)" class="temp-btn"
+                style="background:none; border:none; padding:0; display:flex;">
+                <ion-icon name="add-circle-outline" style="font-size: 28px; color: #2b7cff; cursor:pointer;"></ion-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <div style="height: 100px;"></div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="nav-container">
+
+    <button class="nav-item active">
+      <ion-icon name="home"></ion-icon>
+    </button>
+
+
+    <!-- Centro dinámico (Bluetooth View) -->
+    <div class="center-fab" [class.active]="isConnected" routerLink="/innovatech">
+      <ion-icon name="bluetooth-outline"></ion-icon>
+    </div>
+
+    <!-- Notifications -->
+    <button class="nav-item">
+      <ion-icon name="notifications-outline"></ion-icon>
+    </button>
+
+
+  </div>
+</nav>
+
+<!-- Modal Manual de Instrucciones -->
+<ion-modal [isOpen]="isManualOpen" (didDismiss)="isManualOpen = false" class="instructions-modal">
+  <ng-template>
+    <ion-header class="ion-no-border">
+      <ion-toolbar class="instructions-toolbar">
+        <ion-icon name="book" slot="start" class="header-icon"></ion-icon>
+        <ion-title class="header-title">MANUAL DE INSTRUCCIONES</ion-title>
+        <ion-buttons slot="end">
+          <ion-button class="close-modal-btn" (click)="isManualOpen = false">
+            <ion-icon name="close-circle"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="instructions-content">
+
+      <!-- Card 1: Bienvenido -->
+      <div class="instruction-card">
+        <div class="card-icon-container bg-orange">
+          <ion-icon name="flame"></ion-icon>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Bienvenido a SmartHeat</h3>
+          <p class="card-desc">Controla tu resistencia vía Bluetooth.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Conexión -->
+      <div class="instruction-card">
+        <div class="card-icon-container bg-blue">
+          <ion-icon name="bluetooth"></ion-icon>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">1. Conexión Inicial</h3>
+          <div class="divider"></div>
+          <p class="card-desc">Busca y Conectar ESP32 en la pestaña de Bluetooth. Autoriza los permisos y selecciona
+            tu dispositivo.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Ajustes -->
+      <div class="instruction-card">
+        <div class="card-icon-container bg-red">
+          <ion-icon name="thermometer"></ion-icon>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">2. Ajustes de Temperatura</h3>
+          <div class="divider"></div>
+
+          <div class="temp-control-mock">
+            <div class="mock-label">OBJETIVO</div>
+            <div class="mock-pill">
+              <div class="mock-btn-left"><ion-icon name="remove"></ion-icon></div>
+              <div class="mock-temp">32°C</div>
+              <div class="mock-btn-right"><ion-icon name="add"></ion-icon></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Monitoreo -->
+      <div class="instruction-card">
+        <div class="card-icon-container bg-orange">
+          <ion-icon name="notifications"></ion-icon>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">3. Monitoreo Inteligente</h3>
+          <div class="divider"></div>
+
+          <div class="badge-row">
+            <div class="mock-badge badge-orange">
+              Tibia 28-29°C
+            </div>
+            <div class="mock-badge badge-red-alert">
+              <ion-icon name="warning"></ion-icon>
+              <span>Muy Caliente<br>36-39°C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Seguridad -->
+      <div class="instruction-card safety-card">
+        <div class="safety-header">
+          <ion-icon name="warning"></ion-icon>
+          <h3>Seguridad Integrada</h3>
+        </div>
+        <div class="safety-body">
+          <p class="safety-text">Si la temperatura supera <strong>85°C</strong></p>
+          <p class="safety-sub">la resistencia se detendrá y se mostrará.</p>
+          <div class="safety-alert-btn">ALERTA CRÍTICA</div>
+        </div>
+      </div>
+
+      <!-- Footer Logo -->
+      <div class="instructions-footer">
+        <img src="assets/logo.jpeg" alt="Logo" class="footer-logo" />
+        <span class="footer-text">Innovación en calor inteligente</span>
+      </div>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>
+<!-- Modal de Perfil de Usuario -->
+<ion-modal [isOpen]="isProfileOpen" (didDismiss)="isProfileOpen = false" class="profile-modal">
+  <ng-template>
+    <ion-header class="ion-no-border">
+      <div class="profile-header-container">
+        <ion-button fill="clear" class="close-profile-btn" (click)="closeProfile()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+        <div class="profile-header-content">
+          <div class="profile-avatar-large">
+            <img [src]="avatarUrl" alt="Profile" />
+            <div class="edit-badge"><ion-icon name="camera"></ion-icon></div>
+          </div>
+          <h2>Mi Perfil</h2>
+          <p>Edita tu información personal</p>
+        </div>
+      </div>
+    </ion-header>
+
+    <ion-content class="profile-content">
+      <div class="profile-form">
+
+        <!-- Nombre -->
+        <div class="form-group">
+          <label>
+            <ion-icon name="person-outline"></ion-icon>
+            Nombre Completo
+          </label>
+          <div class="custom-input-wrapper">
+            <input class="custom-input-inner" type="text" [(ngModel)]="userName" placeholder="Tu nombre">
+          </div>
+        </div>
+
+        <!-- Correo -->
+        <div class="form-group">
+          <label>
+            <ion-icon name="mail-outline"></ion-icon>
+            Correo Electrónico
+            <span class="verified-badge"><ion-icon name="checkmark-circle"></ion-icon> Verificado</span>
+          </label>
+          <div class="custom-input-wrapper">
+            <input class="custom-input-inner" type="email" [(ngModel)]="userEmail" placeholder="tu@email.com">
+          </div>
+        </div>
+
+        <!-- Zona Horaria -->
+        <div class="form-group">
+          <label>
+            <ion-icon name="time-outline"></ion-icon>
+            Zona Horaria
+          </label>
+          <div class="custom-input-wrapper">
+            <ion-select class="custom-input-inner" [(ngModel)]="userTimeZone" interface="popover">
+              <ion-select-option value="America/Mexico_City">Ciudad de México (GMT-6)</ion-select-option>
+              <ion-select-option value="America/Bogota">Bogotá (GMT-5)</ion-select-option>
+              <ion-select-option value="America/Argentina/Buenos_Aires">Buenos Aires (GMT-3)</ion-select-option>
+              <ion-select-option value="Europe/Madrid">Madrid (GMT+1)</ion-select-option>
+              <ion-select-option value="UTC">UTC</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+
+        <!-- Idioma -->
+        <div class="form-group">
+          <label>
+            <ion-icon name="language-outline"></ion-icon>
+            Idioma
+          </label>
+          <div class="custom-input-wrapper">
+            <ion-select class="custom-input-inner" [(ngModel)]="userLanguage" interface="popover">
+              <ion-select-option value="es">Español</ion-select-option>
+              <ion-select-option value="en">Inglés</ion-select-option>
+              <ion-select-option value="pt">Portugués</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="height: 100px;"></div>
+    </ion-content>
+
+    <ion-footer class="ion-no-border">
+      <div class="profile-footer">
+        <button class="save-profile-btn" [class.saved]="profileSaved" (click)="saveProfile()">
+          <ion-icon [name]="profileSaved ? 'checkmark-circle' : 'save-outline'"></ion-icon>
+          <span>{{ profileSaved ? '¡Cambios Guardados!' : 'Guardar Cambios' }}</span>
+        </button>
+      </div>
+    </ion-footer>
+  </ng-template>
+</ion-modal>

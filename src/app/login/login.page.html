@@ -1,0 +1,46 @@
+<ion-content class="login-content">
+
+  <div class="flex-center">
+    <div class="wrapper">
+  
+      <!-- LOGO -->
+      <img src="assets/logo.jpeg" class="logo" />
+  
+      <h2 class="title">LOGIN</h2>
+  
+      <div class="custom-input-container">
+        <ion-icon name="at-outline"></ion-icon>
+        <input type="email" placeholder="example@email.com" [(ngModel)]="email" autocomplete="email">
+      </div>
+  
+      <div class="custom-input-container">
+        <ion-icon name="key-outline"></ion-icon>
+        <input type="password" placeholder="Password" [(ngModel)]="password" autocomplete="current-password">
+      </div>
+  
+      <!-- BUTTON -->
+      <ion-button expand="block" class="login-btn" (click)="login()">
+        Sign in
+      </ion-button>
+  
+      <ion-button fill="clear" routerLink="/register">
+        ¿No tienes cuenta? Regístrate
+      </ion-button>
+
+      <!-- 🚧 BYPASS TEMPORAL — quitar cuando el backend funcione -->
+      <ion-button expand="block" fill="outline" color="warning" (click)="bypassLogin()" style="margin-top: 8px;">
+        ⚡ Entrar sin conexión (Dev)
+      </ion-button>
+  
+      <!-- LINKS -->
+      <div class="links">
+        <span>Sign Up</span>
+        <span routerLink="/reset-password" style="cursor:pointer; color:#3880ff;">
+          Forgot password?
+        </span>
+      </div>
+  
+    </div>
+  </div>
+
+</ion-content>

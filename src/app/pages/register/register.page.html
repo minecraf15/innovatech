@@ -1,0 +1,63 @@
+<ion-content class="login-content">
+
+  <div class="flex-center">
+    <div class="wrapper">
+  
+      <!-- LOGO Opcional o Icono -->
+      <img src="assets/logo.jpeg" class="logo" *ngIf="false" />
+      <ion-icon name="person-add-outline" style="font-size: 80px; color: #2b7cff; margin-top: 40px;"></ion-icon>
+  
+      <h2 class="title">Crear Cuenta</h2>
+  
+      <div class="custom-input-container">
+        <ion-icon name="person-outline"></ion-icon>
+        <input type="text" placeholder="Nombre completo" [(ngModel)]="nombre">
+      </div>
+  
+      <div class="custom-input-container">
+        <ion-icon name="at-outline"></ion-icon>
+        <input type="email" placeholder="Correo electrónico" [(ngModel)]="email" autocomplete="email">
+      </div>
+  
+      <div class="custom-input-container">
+        <ion-icon name="key-outline"></ion-icon>
+        <input type="password" placeholder="Contraseña" [(ngModel)]="password">
+      </div>
+  
+      <div class="custom-input-container">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <input type="password" placeholder="Repetir Contraseña" [(ngModel)]="confirmPassword">
+      </div>
+  
+      <!-- Selección de Género -->
+      <div class="gender-selection">
+        <ion-button [fill]="genero === 'Mujer' ? 'solid' : 'outline'" (click)="genero = 'Mujer'" shape="round" color="primary">
+          <ion-icon name="woman-outline" slot="start"></ion-icon>
+          Mujer
+        </ion-button>
+        <ion-button [fill]="genero === 'Hombre' ? 'solid' : 'outline'" (click)="genero = 'Hombre'" shape="round" color="primary">
+          <ion-icon name="man-outline" slot="start"></ion-icon>
+          Hombre
+        </ion-button>
+      </div>
+  
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+  
+      <!-- BUTTON -->
+      <ion-button expand="block" class="login-btn" (click)="registrar()">
+        Registrarse
+      </ion-button>
+  
+      <!-- LINKS -->
+      <div class="links">
+        <span routerLink="/login" style="cursor:pointer; color:#3880ff;">
+          ¿Ya tienes cuenta? Iniciar Sesión
+        </span>
+      </div>
+  
+    </div>
+  </div>
+
+</ion-content>
